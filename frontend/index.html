@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVA AI OS 3.0</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">N</span><div><b>NOVA</b><small>AI OS 3.0</small></div></div>
+      <nav>
+        <button class="nav active" data-panel="core">Core</button>
+        <button class="nav" data-panel="tasks">Tasks</button>
+        <button class="nav" data-panel="memory">Memory</button>
+        <button class="nav" data-panel="diagnostics">Diagnostics</button>
+      </nav>
+      <div class="security"><span class="pulse"></span><span><b>SECURE MODE</b><small>Local only</small></span></div>
+    </aside>
+
+    <main>
+      <header>
+        <div><p>COMMAND CENTER</p><h1 id="greeting">Good evening, Operator</h1></div>
+        <div class="status-chip"><span class="pulse"></span><b id="health-status">Checking</b></div>
+      </header>
+
+      <section id="workspace-panel" class="workspace card" hidden>
+        <div class="workspace-head"><h3 id="workspace-title">TASKS</h3><button id="close-workspace">Close</button></div>
+        <div id="workspace-content" class="workspace-content"></div>
+      </section>
+
+      <section class="grid">
+        <article class="core card">
+          <div class="reactor"><div class="rings"></div><div class="core-dot"></div></div>
+          <div class="core-copy"><small>AI CORE</small><h2>NOVA is <span id="core-status">ready</span></h2><p id="core-message">Systems standing by.</p></div>
+        </article>
+
+        <article class="system card">
+          <h3>SYSTEM TELEMETRY</h3>
+          <div class="meters">
+            <div class="meter"><div><span>CPU</span><b id="cpu">--%</b></div><progress id="cpu-bar" max="100" value="0"></progress></div>
+            <div class="meter"><div><span>MEMORY</span><b id="memory">--%</b></div><progress id="memory-bar" max="100" value="0"></progress></div>
+            <div class="meter"><div><span>DISK</span><b id="disk">--%</b></div><progress id="disk-bar" max="100" value="0"></progress></div>
+          </div>
+          <p class="meta" id="processes">PROCESS COUNT: --</p>
+        </article>
+
+        <article class="chat card">
+          <div class="chat-head"><h3>CONVERSATION</h3><button id="clear-chat" title="Clear display">Clear</button></div>
+          <div id="messages" class="messages"><div class="message nova"><span>NOVA</span><p>Good evening. All local systems are operational.</p></div></div>
+          <form id="chat-form">
+            <input id="chat-input" autocomplete="off" placeholder="Ask NOVA..." maxlength="4000">
+            <button type="submit">Send</button>
+          </form>
+        </article>
+
+        <article class="activity card">
+          <h3>QUICK ACTIONS</h3>
+          <button class="action" id="voice-button">Start voice listening</button>
+          <button class="action" data-command="system status">System analysis</button>
+          <button class="action" data-command="open notepad">Open Notepad</button>
+          <button class="action" data-command="open calculator">Open Calculator</button>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
